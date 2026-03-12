@@ -1,0 +1,22 @@
+syntax = "proto3";
+package movie;
+
+service MovieService {
+  rpc CreateMovie (MovieRequest) returns (MovieResponse);
+  rpc GetMovie    (MovieId)      returns (MovieResponse);
+}
+
+message MovieRequest {
+  string title  = 1;
+  int32  userId = 2;
+}
+
+message MovieId {
+  int32 id = 1;
+}
+
+message MovieResponse {
+  int32  id     = 1;
+  string title  = 2;
+  int32  userId = 3;
+}
